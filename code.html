@@ -1,0 +1,1095 @@
+<html class="dark" lang="vi"><head><style>
+    .quiz-btn.correct { background-color: #10b981 !important; border-color: #059669 !important; color: white !important; }
+    .quiz-btn.wrong { background-color: #ef4444 !important; border-color: #dc2626 !important; color: white !important; }
+    .quiz-btn.disabled { pointer-events: none; opacity: 0.7; }
+</style></head><body class="text-on-surface overflow-x-hidden selection:bg-primary selection:text-on-primary">```html
+
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nhóm 3 | Cơn Đằng Đông Vừa Trông Vừa Chạy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">(function() {
+    const questions = [
+        {
+            q: "Bản chất là gì theo giáo trình MLN111?",
+            options: ["Biểu hiện bên ngoài dễ thấy", "Tổng thể các mối liên hệ khách quan, tất nhiên, ổn định bên trong sự vật", "Cảm giác chủ quan của con người", "Hiện tượng quan sát được"],
+            correct: 1,
+            explanation: "Định nghĩa chuẩn từ giáo trình MLN111 2021, tr.121"
+        },
+        {
+            q: "Trong câu tục ngữ, 'mây đen từ hướng Đông' thuộc phạm trù nào?",
+            options: ["Bản chất", "Hiện tượng", "Vừa bản chất vừa hiện tượng", "Không thuộc phạm trù nào"],
+            correct: 1,
+            explanation: "Mây đen là biểu hiện bên ngoài có thể quan sát — đó là hiện tượng"
+        },
+        {
+            q: "Tại sao người dân 'vừa trông vừa chạy' khi thấy cơn đằng Đông?",
+            options: ["Vì mây đen đáng sợ", "Vì bản chất khối khí từ biển mang hơi nước lớn, gây mưa dữ dội", "Vì thói quen dân gian", "Vì gió Nam thổi mạnh"],
+            correct: 1,
+            explanation: "Người xưa đã nắm được bản chất quy luật khí tượng và hành động theo đó"
+        },
+        {
+            q: "Quan hệ nào KHÔNG phải quan hệ biện chứng giữa bản chất và hiện tượng?",
+            options: ["Thống nhất", "Mâu thuẫn", "Bản chất quyết định hiện tượng", "Hiện tượng quyết định bản chất"],
+            correct: 3,
+            explanation: "Bản chất mới là cái quyết định, không phải chiều ngược lại"
+        },
+        {
+            q: "Karl Marx nói gì về bản chất và hiện tượng (tr.121)?",
+            options: ["Hiện tượng quan trọng hơn bản chất", "Nếu bản chất và hiện tượng đồng nhất thì khoa học trở nên thừa", "Bản chất và hiện tượng luôn giống nhau", "Con người không thể nhận thức được bản chất"],
+            correct: 1,
+            explanation: "Khoa học ra đời chính để tìm bản chất ẩn sau hiện tượng"
+        },
+        {
+            q: "Sinh viên IT bỏ nghề chạy xe viral — đâu là bản chất thật sự?",
+            options: ["Hình ảnh bỏ IT gây sốc", "Lượt view và tranh cãi dữ dội", "Cơ chế content gây tranh cãi để tối đa tương tác, có thể dàn dựng", "Nghề IT đang mất giá trị"],
+            correct: 2,
+            explanation: "Đừng kết luận từ một case viral — đó chỉ là hiện tượng bề ngoài"
+        },
+        {
+            q: "Theo nhận thức luận, người xưa đúc kết tục ngữ qua mấy giai đoạn?",
+            options: ["1 giai đoạn", "2 giai đoạn", "3 giai đoạn: cảm tính → lý tính → thực tiễn", "4 giai đoạn"],
+            correct: 2,
+            explanation: "Từ trực quan sinh động đến tư duy trừu tượng đến thực tiễn — Lenin (tr.148)"
+        },
+        {
+            q: "Khi nào hiện tượng 'lừa dối' bản chất?",
+            options: ["Khi bản chất lộ ra hoàn toàn", "Khi hiện tượng biểu hiện ngược lại hoặc sai lệch bản chất", "Khi con người nhận thức đúng", "Khi khoa học phát triển"],
+            correct: 1,
+            explanation: "Đây gọi là hiện tượng giả — biểu hiện trái ngược bản chất bên trong (tr.115)"
+        },
+        {
+            q: "'Cơn đằng Nam vừa làm vừa chơi' — bản chất ở đây là gì?",
+            options: ["Mây nhẹ từ hướng Nam nhìn thấy được", "Gió nóng khô, mây dễ tan, ít khả năng gây mưa lớn", "Người nông dân lười biếng", "Thời tiết đẹp nhìn thấy được"],
+            correct: 1,
+            explanation: "Bản chất khối khí từ Nam quy định mưa nhỏ tan nhanh — cho phép thong thả"
+        },
+        {
+            q: "Ý nghĩa thực tiễn của việc nghiên cứu cặp phạm trù bản chất – hiện tượng?",
+            options: ["Để học thuộc định nghĩa thi qua môn", "Để nhận thức đúng, tránh bị hiện tượng lừa dối và định hướng hành động hiệu quả", "Để biết dự báo thời tiết", "Để phân biệt khoa học tự nhiên và xã hội"],
+            correct: 1,
+            explanation: "Triết học giúp bạn nhìn xuyên qua hiện tượng để thấy bản chất thật sự"
+        }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+
+    const qText = document.getElementById('question-text');
+    const qNum = document.getElementById('question-number');
+    const optionsContainer = document.getElementById('options-container');
+    const explanationContainer = document.getElementById('explanation-container');
+    const explanationText = document.getElementById('explanation-text-content');
+    const progressBar = document.getElementById('quiz-progress-bar');
+    const questionView = document.getElementById('question-view');
+    const finalResultView = document.getElementById('final-result-view');
+
+    function loadQuestion() {
+        const current = questions[currentIndex];
+        qNum.innerText = `Câu ${currentIndex + 1}/${questions.length}`;
+        qText.innerText = current.q;
+        progressBar.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+        
+        optionsContainer.innerHTML = '';
+        explanationContainer.classList.add('hidden');
+
+        current.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-btn py-4 px-6 glass border-on-surface-variant/30 hover:bg-on-surface/10 transition-all font-bold rounded-2xl text-left flex items-center justify-between group';
+            btn.innerHTML = `<span><span class="text-primary mr-3">${String.fromCharCode(65 + idx)}:</span> ${opt}</span> <span class="icon"></span>`;
+            btn.onclick = () => handleAnswer(idx);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function handleAnswer(selectedIndex) {
+        const current = questions[currentIndex];
+        const btns = optionsContainer.querySelectorAll('button');
+        
+        btns.forEach((btn, idx) => {
+            btn.classList.add('disabled');
+            if (idx === current.correct) {
+                btn.classList.add('correct');
+                btn.querySelector('.icon').innerHTML = '✅';
+            }
+            if (idx === selectedIndex && idx !== current.correct) {
+                btn.classList.add('wrong');
+                btn.querySelector('.icon').innerHTML = '❌';
+            }
+        });
+
+        if (selectedIndex === current.correct) score++;
+
+        explanationText.innerText = current.explanation;
+        explanationContainer.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+        currentIndex++;
+        if (currentIndex < questions.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        questionView.classList.add('hidden');
+        finalResultView.classList.remove('hidden');
+        document.getElementById('final-score-display').innerText = `${score}/${questions.length}`;
+        
+        const feedback = document.getElementById('final-feedback-msg');
+        if (score === 10) feedback.innerText = "Xuất sắc! Bạn xứng đáng là triết gia Gen Z 🔥";
+        else if (score >= 8) feedback.innerText = "Giỏi lắm! Tư duy triết học khá sắc bén";
+        else if (score >= 5) feedback.innerText = "Khá tốt! Bạn đã nắm được phần lớn nội dung";
+        else feedback.innerText = "Không sao — xem lại infographic nhé!";
+    }
+
+    function resetQuiz() {
+        currentIndex = 0;
+        score = 0;
+        questionView.classList.remove('hidden');
+        finalResultView.classList.add('hidden');
+        loadQuestion();
+    }
+
+    window.quizModule = { nextQuestion, resetQuiz };
+    loadQuestion();
+})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-dim": "#e40a65",
+                      "surface-tint": "#61cdff",
+                      "surface-container": "#19191f",
+                      "surface-variant": "#25252d",
+                      "on-primary-fixed": "#001e2b",
+                      "tertiary-dim": "#2be800",
+                      "primary-dim": "#00b2eb",
+                      "on-secondary-fixed-variant": "#a20045",
+                      "error-dim": "#d7383b",
+                      "background": "#0e0e13",
+                      "on-tertiary-container": "#0b5800",
+                      "error": "#ff716c",
+                      "on-surface-variant": "#acaab1",
+                      "outline-variant": "#48474d",
+                      "tertiary": "#8eff71",
+                      "inverse-primary": "#006789",
+                      "on-surface": "#f9f5fd",
+                      "on-secondary": "#48001b",
+                      "surface-container-high": "#1f1f26",
+                      "on-primary": "#004259",
+                      "tertiary-fixed": "#2ff801",
+                      "surface-bright": "#2c2b33",
+                      "secondary-fixed-dim": "#ffadbd",
+                      "on-secondary-container": "#fff5f6",
+                      "surface-container-low": "#131319",
+                      "tertiary-fixed-dim": "#2be800",
+                      "outline": "#76747b",
+                      "primary": "#61cdff",
+                      "tertiary-container": "#2ff801",
+                      "on-error": "#490006",
+                      "on-primary-container": "#00374b",
+                      "surface-dim": "#0e0e13",
+                      "surface-container-highest": "#25252d",
+                      "inverse-surface": "#fcf8ff",
+                      "on-error-container": "#ffa8a3",
+                      "error-container": "#9f0519",
+                      "secondary-fixed": "#ffc2cc",
+                      "on-secondary-fixed": "#6d002c",
+                      "primary-fixed": "#00c1fd",
+                      "secondary": "#ff6c92",
+                      "surface": "#0e0e13",
+                      "secondary-container": "#bc0051",
+                      "on-primary-fixed-variant": "#004157",
+                      "primary-container": "#00c1fd",
+                      "primary-fixed-dim": "#00b2eb",
+                      "on-tertiary-fixed": "#064200",
+                      "on-tertiary": "#0d6100",
+                      "on-background": "#f9f5fd",
+                      "on-tertiary-fixed-variant": "#0d6200",
+                      "inverse-on-surface": "#55545b",
+                      "surface-container-lowest": "#000000"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Be Vietnam Pro"],
+                      "body": ["Be Vietnam Pro"],
+                      "label": ["Be Vietnam Pro"]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #0e0e13; cursor: none; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .neon-dot { width: 12px; height: 12px; background-color: #ff6c92; border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; box-shadow: 0 0 15px #ff6c92; transition: transform 0.1s ease; }
+        .gradient-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15; z-index: -1; }
+        .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(to right, #61cdff, #ff6c92); z-index: 101; transition: width 0.1s; }
+        .perspective-1000 { perspective: 1000px; }
+        .flip-card-inner { transition: transform 0.6s; transform-style: preserve-3d; position: relative; width: 100%; height: 100%; }
+        .flip-card-front, .flip-card-back { backface-visibility: hidden; position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .flip-card-back { transform: rotateY(180deg); }
+        .flipped .flip-card-inner { transform: rotateY(180deg); }
+    </style>
+<div class="neon-dot hidden lg:block" id="cursor" style="left: 463px; top: 5939px;"></div>
+<div class="scroll-progress w-0" id="progress-bar"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full bg-slate-950/80 backdrop-blur-xl flex justify-between items-center px-8 h-20 z-[100] shadow-[0_4px_30px_rgba(97,205,255,0.1)]">
+<div class="text-xl font-black italic tracking-tighter text-sky-400" style="">Nhóm 3 3W_MLN111_09</div>
+<div class="hidden md:flex gap-8">
+<a class="text-sky-300 font-bold border-b border-sky-400 pb-1 font-['Be_Vietnam_Pro'] tracking-tight" href="#existence" style="">Existence</a>
+<a class="text-slate-400 font-medium hover:text-sky-200 transition-colors font-['Be_Vietnam_Pro'] tracking-tight" href="#" style="">Logic</a>
+<a class="text-slate-400 font-medium hover:text-sky-200 transition-colors font-['Be_Vietnam_Pro'] tracking-tight" href="#" style="">The Rebel</a>
+<a class="text-slate-400 font-medium hover:text-sky-200 transition-colors font-['Be_Vietnam_Pro'] tracking-tight" href="#" style="">Ethics</a>
+<a class="text-slate-400 font-medium hover:text-sky-200 transition-colors font-['Be_Vietnam_Pro'] tracking-tight" href="#" style="">Void</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform" data-icon="menu" style="">menu</span>
+</div>
+</nav>
+<!-- SideNavBar -->
+<div class="fixed right-6 top-1/2 -translate-y-1/2 flex flex-col gap-6 items-center z-50">
+<div class="flex flex-col gap-1 items-center mb-4">
+<img alt="Nhóm 3 Avatar" class="w-10 h-10 rounded-full border-2 border-primary object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOCMmoQIlByuC_pwtnV7F1qaQaLVdrRzPlW12Xc6dzOFz9ntgfzwvzKDMBSYuiHrfubzmlcokHRk2veaQAdzrApPJmVViD2eq5SDImb78a2x4V4Am0Rw1RV1qdRuLJfIUNNtVTfV5Bud2EuHTwc9nJOOWwPc3KiWfqh6rg0ouUokO2q6Ebm017hmj6iJWj0MLp8wTHxOxgkhMzW1hUYxoL_pPLvv_NlYMBFDVxtOK0uPn30Z9jlK4xcXybssuVLtrDFG5H7r5yMNmy" style=""/>
+<span class="font-['Be_Vietnam_Pro'] text-[10px] uppercase tracking-[0.2em] text-on-surface-variant" style="">Nhóm 3</span>
+</div>
+<div class="text-pink-500 scale-150 transition-transform cursor-pointer material-symbols-outlined" data-icon="circle" style="" title="Home">circle</div>
+<div class="text-slate-700 hover:text-slate-400 transition-all duration-300 cursor-pointer material-symbols-outlined" data-icon="circle" style="" title="Context">circle</div>
+<div class="text-slate-700 hover:text-slate-400 transition-all duration-300 cursor-pointer material-symbols-outlined" data-icon="circle" style="" title="Thesis">circle</div>
+<div class="text-slate-700 hover:text-slate-400 transition-all duration-300 cursor-pointer material-symbols-outlined" data-icon="circle" style="" title="Synthesis">circle</div>
+<div class="text-slate-700 hover:text-slate-400 transition-all duration-300 cursor-pointer material-symbols-outlined" data-icon="circle" style="" title="Conclusion">circle</div>
+</div>
+<!-- Section 1: Hero -->
+<section class="min-h-screen relative flex flex-col items-start justify-center px-12 pt-20 overflow-hidden transition-all duration-1000 opacity-100 translate-y-0" id="existence">
+<div class="gradient-blob w-[500px] h-[500px] bg-primary top-[-10%] left-[-10%]"></div>
+<div class="gradient-blob w-[400px] h-[400px] bg-secondary bottom-[-10%] right-[-10%]"></div>
+<h1 class="font-black text-[90px] leading-none tracking-tighter text-primary mb-2" style="">CƠN ĐẰNG ĐÔNG</h1>
+<h2 class="font-black text-[70px] leading-none tracking-tighter text-secondary mb-8" style="">VỪA TRÔNG VỪA CHẠY</h2>
+<div class="flex items-center gap-4 py-2 px-6 glass rounded-full">
+<span class="text-tertiary font-bold tracking-widest text-sm uppercase" style="">Nhóm 3 | FPT UNIVERSITY HCMC</span>
+<div class="w-[2px] h-4 bg-outline-variant"></div>
+<p class="text-on-surface-variant font-medium text-sm italic" style="">"Bản chất &amp; Hiện tượng - Triết học Mác-Lênin"</p>
+</div>
+<div class="mt-12 max-w-2xl">
+<p class="text-lg text-on-surface-variant leading-relaxed font-light" style="">
+                Khám phá chiều sâu tri thức qua góc nhìn Gen Z: Khi tục ngữ không chỉ là kinh nghiệm, mà là sự phản chiếu của quy luật khách quan.
+            </p>
+</div>
+</section>
+<!-- Section 2: Quiz Mở Đầu -->
+<section class="py-24 px-12 bg-surface-container-low transition-all duration-1000 opacity-100 translate-y-0" id="intro-quiz">
+<div class="mb-16">
+<p class="font-['Be_Vietnam_Pro'] text-[10px] uppercase tracking-[0.2em] text-secondary mb-2" style="">Warm-up Challenge</p>
+<h3 class="text-4xl font-extrabold tracking-tight uppercase" style="">KIỂM TRA "TRI THỨC DÂN GIAN"</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="intro-quiz-container">
+<!-- Card 1 -->
+<div class="group h-96 w-full perspective-1000 intro-card" data-correct="B">
+<div class="flip-card-inner">
+<div class="flip-card-front glass p-8 flex flex-col justify-between hover:border-primary transition-all duration-500 cursor-pointer">
+<span class="text-primary text-5xl font-black opacity-20">01</span>
+<p class="text-xl font-bold italic">"Một người luôn cư xử tử tế với mọi người — điều bạn đang thấy là gì?"</p>
+<div class="flex flex-col gap-2">
+<button class="option-btn w-full py-3 bg-primary/20 hover:bg-primary border border-primary/50 text-on-surface rounded-full font-bold transition-colors" data-ans="A">A: Bản chất</button>
+<button class="option-btn w-full py-3 bg-primary/20 hover:bg-primary border border-primary/50 text-on-surface rounded-full font-bold transition-colors" data-ans="B">B: Hiện tượng</button>
+</div>
+</div>
+<div class="flip-card-back glass p-8 flex flex-col justify-between border-primary">
+<div>
+<div class="flex items-center gap-2 text-primary mb-4"><span class="material-symbols-outlined">info</span><span class="font-black uppercase tracking-widest text-xs">Giải thích</span></div>
+<p class="explanation-text text-sm leading-relaxed text-on-surface-variant italic">"Hành vi bên ngoài chưa chắc phản ánh đúng bên trong — bản chất chỉ lộ rõ qua thời gian và thực tiễn"</p>
+</div>
+<div class="text-primary text-4xl font-black self-end opacity-20">NEXT</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group h-96 w-full perspective-1000 intro-card" data-correct="A">
+<div class="flip-card-inner">
+<div class="flip-card-front glass p-8 flex flex-col justify-between hover:border-secondary transition-all duration-500 cursor-pointer">
+<span class="text-secondary text-5xl font-black opacity-20">02</span>
+<p class="text-xl font-bold italic">"Một quy luật tồn tại dù không ai nhận ra hoặc quan sát — đó là gì?"</p>
+<div class="flex flex-col gap-2">
+<button class="option-btn w-full py-3 bg-secondary/20 hover:bg-secondary border border-secondary/50 text-on-surface rounded-full font-bold transition-colors" data-ans="A">A: Bản chất</button>
+<button class="option-btn w-full py-3 bg-secondary/20 hover:bg-secondary border border-secondary/50 text-on-surface rounded-full font-bold transition-colors" data-ans="B">B: Hiện tượng</button>
+</div>
+</div>
+<div class="flip-card-back glass p-8 flex flex-col justify-between border-secondary">
+<div>
+<div class="flex items-center gap-2 text-secondary mb-4"><span class="material-symbols-outlined">info</span><span class="font-black uppercase tracking-widest text-xs">Giải thích</span></div>
+<p class="explanation-text text-sm leading-relaxed text-on-surface-variant italic">"Bản chất tồn tại khách quan, độc lập với nhận thức của con người (tr.121)"</p>
+</div>
+<div class="text-secondary text-4xl font-black self-end opacity-20">NEXT</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group h-96 w-full perspective-1000 intro-card" data-correct="B">
+<div class="flip-card-inner">
+<div class="flip-card-front glass p-8 flex flex-col justify-between hover:border-tertiary transition-all duration-500 cursor-pointer">
+<span class="text-tertiary text-5xl font-black opacity-20">03</span>
+<p class="text-xl font-bold italic">"Một học sinh thường xuyên điểm thấp — điều đó phản ánh điều gì?"</p>
+<div class="flex flex-col gap-2">
+<button class="option-btn w-full py-3 bg-tertiary/20 hover:bg-tertiary border border-tertiary/50 text-on-surface rounded-full font-bold transition-colors text-xs" data-ans="A">A: Bản chất năng lực thật sự</button>
+<button class="option-btn w-full py-3 bg-tertiary/20 hover:bg-tertiary border border-tertiary/50 text-on-surface rounded-full font-bold transition-colors text-xs" data-ans="B">B: Hiện tượng bên ngoài</button>
+</div>
+</div>
+<div class="flip-card-back glass p-8 flex flex-col justify-between border-tertiary">
+<div>
+<div class="flex items-center gap-2 text-tertiary mb-4"><span class="material-symbols-outlined">info</span><span class="font-black uppercase tracking-widest text-xs">Giải thích</span></div>
+<p class="explanation-text text-sm leading-relaxed text-on-surface-variant italic">"Điểm số chỉ là biểu hiện — bản chất năng lực thật sự phụ thuộc nhiều yếu tố: hoàn cảnh, nỗ lực, điều kiện học tập"</p>
+</div>
+<div class="text-tertiary text-4xl font-black self-end opacity-20">DONE</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 flex flex-col items-center gap-8">
+<div class="py-4 px-12 glass rounded-full flex items-center gap-6" id="score-display">
+<span class="text-xs uppercase font-bold text-outline" style="">Score Tracker:</span>
+<div class="flex gap-2" id="intro-progress">
+<div class="w-8 h-2 bg-surface-variant rounded-full"></div>
+<div class="w-8 h-2 bg-surface-variant rounded-full"></div>
+<div class="w-8 h-2 bg-surface-variant rounded-full"></div>
+</div>
+<span class="font-black text-primary" id="intro-score-text" style="">0/3</span>
+</div>
+<div class="hidden max-w-2xl transition-all duration-500 transform translate-y-4 opacity-0" id="intro-transition-card">
+<div class="glass p-10 rounded-[2rem] border-primary/50 shadow-[0_0_30px_rgba(97,205,255,0.2)] text-center relative overflow-hidden"><div class="absolute -top-10 -right-10 w-40 h-40 bg-primary/10 blur-3xl"></div>
+<p class="text-2xl font-bold italic mb-8" id="intro-feedback-msg"></p>
+<p class="text-on-surface-variant mb-8">Hiện tượng là cái biểu hiện ra ngoài — Bản chất là cái bên trong quyết định nó. Hãy cùng nhóm mình khám phá sâu hơn qua câu tục ngữ dân gian Việt Nam!</p>
+<a class="inline-flex items-center gap-3 py-4 px-10 bg-primary text-on-primary rounded-full font-bold hover:scale-105 transition-transform" href="#core-inquiry">
+    Bắt đầu bài học <span class="material-symbols-outlined">arrow_downward</span>
+</a></div>
+</div>
+</div>
+</section>
+<!-- Section 3: Câu Hỏi Trung Tâm -->
+<section class="py-32 px-12 relative overflow-hidden transition-all duration-1000 opacity-100 translate-y-0" id="core-inquiry">
+<div class="max-w-5xl mx-auto glass p-16 relative overflow-hidden rounded-[2rem] shadow-[0_0_50px_rgba(255,108,146,0.1)] border-secondary/20">
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-secondary/10 blur-[80px]"></div>
+<span class="text-secondary text-8xl font-serif absolute top-8 left-8 opacity-40" style="">“</span>
+<div class="relative z-10 pl-16">
+<p class="text-3xl md:text-5xl font-bold italic leading-tight text-on-surface mb-8" style="">
+                    Làm thế nào để phân biệt giữa cái ta <span class="text-primary underline decoration-4 underline-offset-8" style="">thấy</span> và cái thật sự <span class="text-secondary underline decoration-4 underline-offset-8" style="">là</span>?
+                </p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-[2px] bg-secondary"></div>
+<span class="text-sm font-bold tracking-[0.3em] text-secondary-dim uppercase" style="">The Core Inquiry</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Infographic 01 (Theoretical Foundation) -->
+<section class="py-24 px-12 bg-surface-dim transition-all duration-1000 opacity-100 translate-y-0">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+<!-- Essence -->
+<div class="p-1 glass border-primary/20 hover:border-primary/50 transition-all rounded-3xl overflow-hidden group">
+<div class="bg-surface-container-high p-10 rounded-[1.4rem] h-full flex flex-col">
+<span class="text-primary text-xs font-black uppercase tracking-widest mb-4" style="">Foundation 01</span>
+<h4 class="text-5xl font-black text-primary mb-6" style="">BẢN CHẤT</h4>
+<p class="text-on-surface-variant leading-relaxed flex-grow" style="">
+                        Tổng hợp tất cả những mặt, những mối liên hệ tất nhiên, tương đối ổn định ở bên trong sự vật, quy định sự vận động và phát triển của sự vật đó.
+                    </p>
+<div class="mt-8 flex justify-end">
+<span class="material-symbols-outlined text-primary text-4xl group-hover:translate-x-2 transition-transform" data-icon="hub" style="">hub</span>
+</div>
+</div>
+</div>
+<!-- Phenomenon -->
+<div class="p-1 glass border-secondary/20 hover:border-secondary/50 transition-all rounded-3xl overflow-hidden group">
+<div class="bg-surface-container-high p-10 rounded-[1.4rem] h-full flex flex-col">
+<span class="text-secondary text-xs font-black uppercase tracking-widest mb-4" style="">Foundation 02</span>
+<h4 class="text-5xl font-black text-secondary mb-6" style="">HIỆN TƯỢNG</h4>
+<p class="text-on-surface-variant leading-relaxed flex-grow" style="">
+                        Sự biểu hiện ra bên ngoài của những mặt, những mối liên hệ ấy trong những điều kiện xác định. Hiện tượng là cái phong phú, đa dạng.
+                    </p>
+<div class="mt-8 flex justify-end">
+<span class="material-symbols-outlined text-secondary text-4xl group-hover:translate-x-2 transition-transform" data-icon="visibility" style="">visibility</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Dialectical Relationship -->
+<div class="glass p-12 rounded-[2rem] border-tertiary/20 flex flex-col md:flex-row items-center gap-12">
+<div class="flex-1">
+<h5 class="text-2xl font-bold text-tertiary mb-4" style="">Mối Quan Hệ Biện Chứng</h5>
+<p class="text-on-surface-variant" style="">
+                    Bản chất luôn bộc lộ qua hiện tượng, và hiện tượng luôn là hiện tượng của bản chất. Không có bản chất tồn tại thuần túy tách rời hiện tượng.
+                </p>
+</div>
+<div class="flex gap-4 items-center">
+<div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center border border-primary/40">
+<span class="material-symbols-outlined text-primary" data-icon="sync" style="">sync</span>
+</div>
+<div class="w-24 h-[1px] bg-outline-variant hidden md:block"></div>
+<div class="w-16 h-16 rounded-full bg-secondary/20 flex items-center justify-center border border-secondary/40">
+<span class="material-symbols-outlined text-secondary" data-icon="dynamic_form" style="">dynamic_form</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Infographic 02 (Proverb Breakdown) -->
+<section class="py-24 px-12 relative transition-all duration-1000 opacity-100 translate-y-0">
+<div class="flex flex-col items-center mb-16">
+<h2 class="text-5xl font-black tracking-tighter mb-4" style="">GIẢI MÃ TỤC NGỮ</h2>
+<div class="h-1 w-32 bg-secondary"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-1 bg-surface-container rounded-[2.5rem] overflow-hidden border border-outline-variant/30">
+<div class="p-16 flex flex-col items-center text-center border-b md:border-b-0 md:border-r border-outline-variant/30">
+<div class="w-24 h-24 mb-8 relative">
+<img alt="East Storm Cloud" class="w-full h-full object-cover rounded-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVKzOPvhzb7CSv5EXL0kZLQNjOPU5gnqbbSfvqq_V5ZS1cdNcu3JvhZKn5ZSE8nSMx6CJ0cJQkXKVmw6_wYBuEOsgXvFPrGp33d6JSCRi4nDJfThTEx0POrWEQkAtjrmKDZVJt-BSwZTgZTZKvTTvrKywkiUz3X-qeA5uV5Qt4ZagGKB74Se3HzfSfJhEC_mna3_FyH8io1_ebp1lQzK-eNeHvq_CjeA3SzNRRYm_EMQT2lTgrO3-E3LQGJkaOPm1_xFzocPqRcOyF" style=""/>
+<div class="absolute inset-0 border-2 border-primary rounded-2xl -m-2"></div>
+</div>
+<h4 class="text-3xl font-bold text-primary mb-4" style="">Cơn Đằng Đông</h4>
+<p class="text-on-surface-variant italic mb-6" style="">"Vừa trông vừa chạy"</p>
+<div class="p-6 glass rounded-xl text-sm leading-relaxed" style="">
+                    Hiện tượng mây đen tụ lại hướng Đông là biểu hiện của cơn bão lớn sắp đổ bộ. Bản chất là sự thay đổi khí áp và độ ẩm cực đại.
+                </div>
+</div>
+<div class="p-16 flex flex-col items-center text-center">
+<div class="w-24 h-24 mb-8 relative">
+<img alt="South Storm Cloud" class="w-full h-full object-cover rounded-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB076XYcbiXZXC77-cmUXIsTq8d95csluCTqNxRxGk7FdAhG9RuZ0jLux1vl2eWsZzPRfTIy3vP8bMwZdQtPbhAePSgG6nr90l5SJD4gBBNfkHPpELB2jiMfItowce7iCpXBwvkV3nQuVOOXWv5kL_wdwXMpqAdhD2HEeha7G8kEcahjt2QeAAdnHO4_w5PELmB8T2ODUlEVIpnX8wJy9r0C0P7dykoAqtdJgkKPAFjAXNLnadNu3qb9eNRKWYNMA0I5oWMFpBNbAXj" style=""/>
+<div class="absolute inset-0 border-2 border-secondary rounded-2xl -m-2"></div>
+</div>
+<h4 class="text-3xl font-bold text-secondary mb-4" style="">Cơn Đằng Nam</h4>
+<p class="text-on-surface-variant italic mb-6" style="">"Vừa làm vừa chơi"</p>
+<div class="p-6 glass rounded-xl text-sm leading-relaxed" style="">
+                    Hiện tượng mây hướng Nam thường chỉ mang theo mưa rào nhẹ, không gây nguy hiểm. Bản chất là nhiễu động khí quyển cục bộ.
+                </div>
+</div>
+</div>
+</section>
+<!-- Section 6: Infographic 03 (Philosophical Analysis) -->
+<section class="py-24 px-12 bg-surface-container-low transition-all duration-1000 opacity-100 translate-y-0">
+<div class="max-w-6xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+<!-- Epistemology -->
+<div class="relative group">
+<div class="absolute -inset-4 bg-tertiary/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative glass p-10 rounded-[2rem] border-tertiary/30 overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="psychology" style="">psychology</span>
+</div>
+<h4 class="text-tertiary text-xs font-bold uppercase tracking-[0.3em] mb-4" style="">Phân tích 01</h4>
+<h3 class="text-4xl font-black mb-6" style="">NHẬN THỨC LUẬN</h3>
+<p class="text-on-surface-variant leading-relaxed text-lg mb-8" style="">
+                            Từ hiện tượng mây (cảm tính) đến bản chất bão (lý tính). Nhận thức là một quá trình đi từ bên ngoài vào bản chất bên trong.
+                        </p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 text-sm font-medium" style="">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="check_circle" style="">check_circle</span>
+                                Giai đoạn trực quan sinh động
+                            </li>
+<li class="flex items-center gap-3 text-sm font-medium" style="">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="check_circle" style="">check_circle</span>
+                                Giai đoạn tư duy trừu tượng
+                            </li>
+</ul>
+</div>
+</div>
+<!-- Ontology -->
+<div class="relative group mt-12 md:mt-24">
+<div class="absolute -inset-4 bg-primary/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative glass p-10 rounded-[2rem] border-primary/30 overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="memory" style="">memory</span>
+</div>
+<h4 class="text-primary text-xs font-bold uppercase tracking-[0.3em] mb-4" style="">Phân tích 02</h4>
+<h3 class="text-4xl font-black mb-6" style="">BẢN THỂ LUẬN</h3>
+<p class="text-on-surface-variant leading-relaxed text-lg mb-8" style="">
+                            Quy luật khách quan của tự nhiên không phụ thuộc ý chí con người. Bản chất bão quy định hiện tượng mây và hành động "chạy".
+                        </p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 text-sm font-medium" style="">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="">check_circle</span>
+                                Tính khách quan của quy luật
+                            </li>
+<li class="flex items-center gap-3 text-sm font-medium" style="">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="">check_circle</span>
+                                Sự thống nhất giữa nội dung và hình thức
+                            </li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 7: Ví dụ Thực Tiễn (Updated) -->
+<section class="py-24 px-12 transition-all duration-1000 opacity-100 translate-y-0">
+<h2 class="text-center text-4xl font-black mb-16 tracking-tight" style="">THỰC TIỄN &amp; HIỆN TƯỢNG</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto h-auto">
+<div class="glass relative overflow-hidden rounded-3xl group h-[400px]">
+<img alt="Flash Sale" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB719jYpdVuKJzovtuSV9VK18o591olPLMCfOec7j29WKyTYgyiMD86ccshb-51zpsap20zPv05GVtmXHfyYoiPE5_XIr1125WFHQvcMuMEeAMiofmWFQIgQu_2UVCL3rF3RXxxXQ1k0o_LTXFvzf50R_kCXp4zPJjhNyMHJi-rkc-Lb_lD3TApUOinwa63Iz331gx4eELB-P0Ezw6Nscrb5VZV_D-AfrlVxx8MyzMtSrdSnU4Q3Jk0Nzt6bqOaRN7full5usONWqMd" style=""/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<h4 class="text-secondary font-black text-2xl mb-2" style="">FLASH SALES</h4>
+<p class="text-sm text-on-surface-variant" style="">Hiện tượng: Giảm giá sâu, đếm ngược. Bản chất: Kích cầu, đẩy hàng tồn, chiếm lĩnh dữ liệu khách hàng.</p>
+</div>
+</div>
+<div class="glass relative overflow-hidden rounded-3xl group h-[400px]">
+<img alt="Green Mobility" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCAMbX-rdsoiM2UMQFnuRndnLTN67kJY5umwh3o7-3Xxtui9blrxfcyGYBRg2I-_hy6SumLIUR1jnNePf7chJGfzvriBodYGYt7XFLAUHIBhTVJJdvyy720JdUTMcCGJoLLS59blvmYIugsRYVn168dO-RHGgw2RCBulO8CsxPx2S0z4gH59Hfc1DHvwEXcFDSRmLmEGjaO94sM2m9ZHwLOueTT8mH8xCiIshA6CDVnMfFyo4AlyrHYVKRLWa_1UE8e8TCY1vvMRF8" style=""/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<h4 class="text-tertiary font-black text-2xl mb-2" style="">XANH SM TAXI</h4>
+<p class="text-sm text-on-surface-variant" style="">Hiện tượng: Đội xe màu xanh tràn ngập đường phố. Bản chất: Chiến lược chuyển đổi xanh và hệ sinh thái năng lượng VinFast.</p>
+</div>
+</div>
+<div class="glass relative overflow-hidden rounded-3xl group h-[400px]">
+<img alt="Viral Content" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3nlrxb9KGgTHytZXfhU8mS_BlRL_-OIclhDMni3R6_NlvcFpW5KwqVYL-VheMQe5cn8Vev99Y-kXrK2SDy3HDRvGzGD8_RDw69_zjutrRl4l9w31O2onT4cwY_x-Pn6kE_8_yE1pShxV7Vn5HuGWBO9k8gIGxMTNBGNrpOsoeDvrz-eJ6EN6yfbSNxeE9Tmn9vwkdEhykVwY2vAoz7C5qt1Bup9qck4SenwWp9uMUe7yI7uFnioASkSRiPwFy8qZNrNgZ0XcM-jLJ" style=""/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<h4 class="text-primary font-black text-2xl mb-2" style="">VIRAL CONTENT</h4>
+<p class="text-sm text-on-surface-variant" style="">Hiện tượng: Trending liên tục. Bản chất: Thuật toán thao túng tâm lý và nhu cầu kết nối xã hội.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 8: Why it Matters -->
+<section class="py-24 px-12 bg-surface-container-highest overflow-hidden transition-all duration-1000 opacity-100 translate-y-0">
+<div class="flex flex-col md:flex-row gap-12 items-center">
+<div class="md:w-1/3">
+<h2 class="text-6xl font-black tracking-tighter leading-tight mb-6" style="">TẠI SAO <div class="mt-2">PHẢI HIỂU?</div></h2>
+<p class="text-on-surface-variant" style="">Trong kỷ nguyên "Deepfake" và thông tin nhiễu loạn, khả năng nhìn thấu bản chất là một kỹ năng sinh tồn.</p>
+</div>
+<div class="md:w-2/3 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-8 glass rounded-2xl transform md:translate-y-12">
+<span class="text-primary text-6xl font-black block mb-4" style="">01</span>
+<h5 class="font-bold mb-2" style="">Tránh ảo tưởng</h5>
+<p class="text-sm text-on-surface-variant" style="">Không bị đánh lừa bởi những hiện tượng giả tạo, hào nhoáng bên ngoài.</p>
+</div>
+<div class="p-8 glass rounded-2xl">
+<span class="text-secondary text-6xl font-black block mb-4" style="">02</span>
+<h5 class="font-bold mb-2" style="">Dự báo tương lai</h5>
+<p class="text-sm text-on-surface-variant" style="">Nắm được bản chất giúp ta suy đoán được xu hướng vận động tiếp theo.</p>
+</div>
+<div class="p-8 glass rounded-2xl transform md:translate-y-6">
+<span class="text-tertiary text-6xl font-black block mb-4" style="">03</span>
+<h5 class="font-bold mb-2" style="">Hành động đúng</h5>
+<p class="text-sm text-on-surface-variant" style="">Chỉ khi chạm đến bản chất, ta mới có thể cải tạo thế giới một cách hiệu quả.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 9: Quiz Kết Thúc -->
+<section class="py-32 px-12 flex justify-center transition-all duration-1000 opacity-100 translate-y-0" id="final-quiz-section">
+<div class="glass p-10 md:p-16 rounded-[3rem] max-w-4xl w-full relative overflow-hidden" id="quiz-container">
+<div class="absolute -left-20 -bottom-20 w-80 h-80 bg-primary/10 blur-[100px]"></div>
+<div class="mb-12" id="quiz-header">
+<h2 class="text-4xl font-black mb-2 uppercase tracking-widest text-center text-primary" style="">KẾT LUẬN TRIẾT HỌC</h2>
+<p class="text-center text-sm font-bold text-on-surface-variant mb-4 uppercase tracking-tighter" id="question-number">Câu 1/10</p>
+<div class="w-full bg-surface-variant h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full transition-all duration-300" id="quiz-progress-bar" style="width: 10%"></div>
+</div>
+</div>
+<div class="space-y-8" id="question-view">
+<p class="text-xl md:text-2xl font-bold text-center leading-tight" id="question-text">Đang tải câu hỏi...</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="options-container">
+<!-- Buttons will be injected here -->
+</div>
+<div class="hidden p-6 glass border-primary/30 rounded-2xl text-center space-y-4" id="explanation-container">
+<div>
+<p class="text-primary font-bold mb-1 uppercase text-xs tracking-widest">Lý giải triết học</p>
+<p class="text-on-surface-variant italic" id="explanation-text-content"></p>
+</div>
+<button class="py-3 px-12 bg-primary text-on-primary rounded-full font-bold hover:scale-105 transition-transform flex items-center gap-2 mx-auto" onclick="window.quizModule.nextQuestion()">
+            Câu tiếp theo <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="hidden flex flex-col items-center text-center" id="final-result-view">
+<h3 class="text-6xl font-black text-primary mb-4" id="final-score-display">0/10</h3>
+<p class="text-2xl font-bold mb-8" id="final-feedback-msg"></p>
+<div class="p-8 glass border-secondary/50 rounded-3xl bg-secondary/5 mb-12 relative overflow-hidden w-full">
+<div class="absolute top-0 right-0 p-4 opacity-10"><span class="material-symbols-outlined text-6xl">chat</span></div>
+<p class="text-xl font-medium text-secondary">Trong cuộc sống của bạn, điều gì đang có HIỆN TƯỢNG và BẢN CHẤT trái ngược nhau? Hãy chia sẻ với cả lớp!</p>
+</div>
+<button class="py-4 px-12 glass border-primary hover:bg-primary transition-all rounded-full font-bold" onclick="window.quizModule.resetQuiz()">Làm lại bài Test</button>
+</div></div>
+</section>
+<!-- Section 10: AI Usage Appendix (Updated) -->
+<section class="py-24 px-12 transition-all duration-1000 opacity-100 translate-y-0">
+<div class="glass rounded-3xl overflow-hidden max-w-7xl mx-auto border-outline-variant/30">
+<div class="bg-surface-container-high p-8 border-b border-outline-variant/20">
+<h3 class="text-xl font-bold flex items-center gap-3" style="">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome" style="">auto_awesome</span>
+                    PHỤ LỤC AI USAGE
+                </h3>
+</div>
+<div class="p-8 space-y-12">
+<!-- Row 1: Tools & Purpose -->
+<div class="border-l-4 border-primary bg-primary/5 p-6 rounded-r-2xl">
+<h4 class="text-primary font-black uppercase text-xs tracking-widest mb-6" style="">4.1 CÔNG CỤ &amp; MỤC ĐÍCH</h4>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass p-5 rounded-xl border-primary/20">
+<p class="font-bold text-primary mb-2" style="">Claude (claude.ai)</p>
+<p class="text-xs text-on-surface-variant leading-relaxed" style="">Gợi ý khung sườn logic (outline) để kết nối câu tục ngữ với lý luận Nhận thức luận và Bản thể luận</p>
+</div>
+<div class="glass p-5 rounded-xl border-primary/20">
+<p class="font-bold text-primary mb-2" style="">NotebookLM (Google)</p>
+<p class="text-xs text-on-surface-variant leading-relaxed" style="">Tiết kiệm thời gian tra cứu, định vị chính xác số trang có định nghĩa trong giáo trình PDF 2021</p>
+</div>
+<div class="glass p-5 rounded-xl border-primary/20">
+<p class="font-bold text-primary mb-2" style="">Google Gemini</p>
+<p class="text-xs text-on-surface-variant leading-relaxed" style="">Rà soát lỗi logic, phản biện và tư vấn thêm thuật ngữ triết học cho các ví dụ Gen Z do nhóm tự nghĩ ra</p>
+</div>
+</div>
+</div>
+<!-- Row 2: Main Prompts -->
+<div class="border-l-4 border-secondary bg-secondary/5 p-6 rounded-r-2xl">
+<h4 class="text-secondary font-black uppercase text-xs tracking-widest mb-6" style="">4.1 PROMPT CHÍNH ĐÃ DÙNG</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-highest/50 p-6 rounded-xl border border-secondary/20 font-mono text-xs italic text-on-surface-variant">
+                            "Từ khóa về Nhận thức luận và Bản thể luận nằm ở trang nào trong giáo trình? Gợi ý các ý chính để phân tích câu 'Cơn đằng Đông vừa trông vừa chạy' theo góc độ đó."
+                        </div>
+<div class="bg-surface-container-highest/50 p-6 rounded-xl border border-secondary/20 font-mono text-xs italic text-on-surface-variant">
+                            "Phản biện giúp tôi 3 tình huống Gen Z (crush online, săn sale) theo cặp phạm trù Bản chất - Hiện tượng. Lập luận này hở chỗ nào?"
+                        </div>
+</div>
+</div>
+<!-- Row 3: AI Results -->
+<div class="border-l-4 border-secondary bg-secondary/5 p-6 rounded-r-2xl">
+<h4 class="text-secondary font-black uppercase text-xs tracking-widest mb-4" style="">4.1 KẾT QUẢ AI TRẢ VỀ</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed" style="">
+                        Gợi ý được bộ khung dàn ý thô cho phần phân tích 2 góc triết học và đề xuất các luận điểm phản biện xoay quanh 'Tính biến đổi của hiện tượng / Tính ổn định của bản chất' cho phần ví dụ
+                    </p>
+</div>
+<!-- Row 4: Source Verification -->
+<div class="border-l-4 border-tertiary bg-tertiary/5 p-6 rounded-r-2xl">
+<h4 class="text-tertiary font-black uppercase text-xs tracking-widest mb-4" style="">4.2 KIỂM CHỨNG NGUỒN</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6" style="">
+                        GT MLN111 2021, tr.10, 11, 75, 76, 103, 115, 117, 118, 119, 121, 122, 123, 141, 143, 147, 148, 149, 150 — đối chiếu trực tiếp từng luận điểm với nội dung trang tương ứng
+                    </p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.10</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.11</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.75</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.76</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.103</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.115</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.117</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.118</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.119</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.121</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.122</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.123</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.141</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.143</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.147</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.148</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.149</span>
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold rounded-full border border-tertiary/30">tr.150</span>
+</div>
+</div>
+<!-- Row 5: Manual Work -->
+<div class="border-l-4 border-amber-400 bg-amber-400/5 p-6 rounded-r-2xl">
+<h4 class="text-amber-400 font-black uppercase text-xs tracking-widest mb-6" style="">4.3 PHẦN NHÓM TỰ LÀM</h4>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-amber-400 text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Tự đưa ra lập trường xuyên suốt cho Đội A
+                        </li>
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-amber-400 text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Trực tiếp chắt lọc ví dụ thực tiễn Việt Nam 2024–2026
+                        </li>
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-amber-400 text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Chủ động biên tập toàn bộ từ ngữ do AI viết lại sang văn phong của con người để làm Slide và Kịch bản MC
+                        </li>
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-amber-400 text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Thiết kế game tương tác và chia vai phản biện
+                        </li>
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-amber-400 text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Phân công phát biểu từng thành viên và tập thuyết trình
+                        </li>
+</ul>
+</div>
+<!-- Bottom Card: Commitment -->
+<div class="mt-12 glass p-8 rounded-2xl border-tertiary/40 bg-tertiary/5 text-center shadow-[0_0_30px_rgba(43,232,0,0.1)]">
+<h4 class="text-tertiary font-black uppercase text-xs tracking-widest mb-3" style="">4.4 CAM KẾT LIÊM CHÍNH</h4>
+<p class="text-lg font-bold italic" style="">
+                        "Nhóm cam kết toàn bộ nội dung đã được kiểm chứng với Giáo trình Triết học Mác-Lênin chính thống và chỉnh sửa bởi các thành viên nhóm"
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-slate-950 border-t border-slate-800/50 flex flex-col md:flex-row justify-between items-center px-12 py-16 gap-8 w-full">
+<div class="text-emerald-400 font-bold" style="">NEON ACADEMY</div>
+<div class="text-slate-500 font-['Be_Vietnam_Pro'] text-xs font-medium" style="">© 2024 NEON ACADEMY PHILOSOPHY. ALL RIGHTS RESERVED.</div>
+<div class="flex gap-8">
+<a class="text-slate-500 hover:text-emerald-300 transition-colors font-['Be_Vietnam_Pro'] text-xs font-medium" href="#" style="">Citations</a>
+<a class="text-slate-500 hover:text-emerald-300 transition-colors font-['Be_Vietnam_Pro'] text-xs font-medium" href="#" style="">Bibliography</a>
+<a class="text-slate-500 hover:text-emerald-300 transition-colors font-['Be_Vietnam_Pro'] text-xs font-medium" href="#" style="">Archive</a>
+<a class="text-slate-500 hover:text-emerald-300 transition-colors font-['Be_Vietnam_Pro'] text-xs font-medium" href="#" style="">Contact</a>
+</div>
+</footer>
+<script>(function() {
+    const questions = [
+        {
+            q: "Bản chất là gì theo giáo trình MLN111?",
+            options: ["Biểu hiện bên ngoài dễ thấy", "Tổng thể các mối liên hệ khách quan, tất nhiên, ổn định bên trong sự vật", "Cảm giác chủ quan của con người", "Hiện tượng quan sát được"],
+            correct: 1,
+            explanation: "Định nghĩa chuẩn từ giáo trình MLN111 2021, tr.121"
+        },
+        {
+            q: "Trong câu tục ngữ, 'mây đen từ hướng Đông' thuộc phạm trù nào?",
+            options: ["Bản chất", "Hiện tượng", "Vừa bản chất vừa hiện tượng", "Không thuộc phạm trù nào"],
+            correct: 1,
+            explanation: "Mây đen là biểu hiện bên ngoài có thể quan sát — đó là hiện tượng"
+        },
+        {
+            q: "Tại sao người dân 'vừa trông vừa chạy' khi thấy cơn đằng Đông?",
+            options: ["Vì mây đen đáng sợ", "Vì bản chất khối khí từ biển mang hơi nước lớn, gây mưa dữ dội", "Vì thói quen dân gian", "Vì gió Nam thổi mạnh"],
+            correct: 1,
+            explanation: "Người xưa đã nắm được bản chất quy luật khí tượng và hành động theo đó"
+        },
+        {
+            q: "Quan hệ nào KHÔNG phải quan hệ biện chứng giữa bản chất và hiện tượng?",
+            options: ["Thống nhất", "Mâu thuẫn", "Bản chất quyết định hiện tượng", "Hiện tượng quyết định bản chất"],
+            correct: 3,
+            explanation: "Bản chất mới là cái quyết định, không phải chiều ngược lại"
+        },
+        {
+            q: "Karl Marx nói gì về bản chất và hiện tượng (tr.121)?",
+            options: ["Hiện tượng quan trọng hơn bản chất", "Nếu bản chất và hiện tượng đồng nhất thì khoa học trở nên thừa", "Bản chất và hiện tượng luôn giống nhau", "Con người không thể nhận thức được bản chất"],
+            correct: 1,
+            explanation: "Khoa học ra đời chính để tìm bản chất ẩn sau hiện tượng"
+        },
+        {
+            q: "Sinh viên IT bỏ nghề chạy xe viral — đâu là bản chất thật sự?",
+            options: ["Hình ảnh bỏ IT gây sốc", "Lượt view và tranh cãi dữ dội", "Cơ chế content gây tranh cãi để tối đa tương tác, có thể dàn dựng", "Nghề IT đang mất giá trị"],
+            correct: 2,
+            explanation: "Đừng kết luận từ một case viral — đó chỉ là hiện tượng bề ngoài"
+        },
+        {
+            q: "Theo nhận thức luận, người xưa đúc kết tục ngữ qua mấy giai đoạn?",
+            options: ["1 giai đoạn", "2 giai đoạn", "3 giai đoạn: cảm tính → lý tính → thực tiễn", "4 giai đoạn"],
+            correct: 2,
+            explanation: "Từ trực quan sinh động đến tư duy trừu tượng đến thực tiễn — Lenin (tr.148)"
+        },
+        {
+            q: "Khi nào hiện tượng 'lừa dối' bản chất?",
+            options: ["Khi bản chất lộ ra hoàn toàn", "Khi hiện tượng biểu hiện ngược lại hoặc sai lệch bản chất", "Khi con người nhận thức đúng", "Khi khoa học phát triển"],
+            correct: 1,
+            explanation: "Đây gọi là hiện tượng giả — biểu hiện trái ngược bản chất bên trong (tr.115)"
+        },
+        {
+            q: "'Cơn đằng Nam vừa làm vừa chơi' — bản chất ở đây là gì?",
+            options: ["Mây nhẹ từ hướng Nam nhìn thấy được", "Gió nóng khô, mây dễ tan, ít khả năng gây mưa lớn", "Người nông dân lười biếng", "Thời tiết đẹp nhìn thấy được"],
+            correct: 1,
+            explanation: "Bản chất khối khí từ Nam quy định mưa nhỏ tan nhanh — cho phép thong thả"
+        },
+        {
+            q: "Ý nghĩa thực tiễn của việc nghiên cứu cặp phạm trù bản chất – hiện tượng?",
+            options: ["Để học thuộc định nghĩa thi qua môn", "Để nhận thức đúng, tránh bị hiện tượng lừa dối và định hướng hành động hiệu quả", "Để biết dự báo thời tiết", "Để phân biệt khoa học tự nhiên và xã hội"],
+            correct: 1,
+            explanation: "Triết học giúp bạn nhìn xuyên qua hiện tượng để thấy bản chất thật sự"
+        }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+
+    const qText = document.getElementById('question-text');
+    const qNum = document.getElementById('question-number');
+    const optionsContainer = document.getElementById('options-container');
+    const explanationContainer = document.getElementById('explanation-container');
+    const explanationText = document.getElementById('explanation-text-content');
+    const progressBar = document.getElementById('quiz-progress-bar');
+    const questionView = document.getElementById('question-view');
+    const finalResultView = document.getElementById('final-result-view');
+
+    function loadQuestion() {
+        const current = questions[currentIndex];
+        qNum.innerText = `Câu ${currentIndex + 1}/${questions.length}`;
+        qText.innerText = current.q;
+        progressBar.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+        
+        optionsContainer.innerHTML = '';
+        explanationContainer.classList.add('hidden');
+
+        current.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-btn py-4 px-6 glass border-on-surface-variant/30 hover:bg-on-surface/10 transition-all font-bold rounded-2xl text-left flex items-center justify-between group';
+            btn.innerHTML = `<span><span class="text-primary mr-3">${String.fromCharCode(65 + idx)}:</span> ${opt}</span> <span class="icon"></span>`;
+            btn.onclick = () => handleAnswer(idx);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function handleAnswer(selectedIndex) {
+        const current = questions[currentIndex];
+        const btns = optionsContainer.querySelectorAll('button');
+        
+        btns.forEach((btn, idx) => {
+            btn.classList.add('disabled');
+            if (idx === current.correct) {
+                btn.classList.add('correct');
+                btn.querySelector('.icon').innerHTML = '✅';
+            }
+            if (idx === selectedIndex && idx !== current.correct) {
+                btn.classList.add('wrong');
+                btn.querySelector('.icon').innerHTML = '❌';
+            }
+        });
+
+        if (selectedIndex === current.correct) score++;
+
+        explanationText.innerText = current.explanation;
+        explanationContainer.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+        currentIndex++;
+        if (currentIndex < questions.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        questionView.classList.add('hidden');
+        finalResultView.classList.remove('hidden');
+        document.getElementById('final-score-display').innerText = `${score}/${questions.length}`;
+        
+        const feedback = document.getElementById('final-feedback-msg');
+        if (score === 10) feedback.innerText = "Xuất sắc! Bạn xứng đáng là triết gia Gen Z 🔥";
+        else if (score >= 8) feedback.innerText = "Giỏi lắm! Tư duy triết học khá sắc bén";
+        else if (score >= 5) feedback.innerText = "Khá tốt! Bạn đã nắm được phần lớn nội dung";
+        else feedback.innerText = "Không sao — xem lại infographic nhé!";
+    }
+
+    function resetQuiz() {
+        currentIndex = 0;
+        score = 0;
+        questionView.classList.remove('hidden');
+        finalResultView.classList.add('hidden');
+        loadQuestion();
+    }
+
+    window.quizModule = { nextQuestion, resetQuiz };
+    loadQuestion();
+})();</script><script>
+(function() {
+    let introScore = 0;
+    let introAnsweredCount = 0;
+    const cards = document.querySelectorAll('.intro-card');
+    const progressDots = document.querySelectorAll('#intro-progress div');
+    const scoreText = document.getElementById('intro-score-text');
+    const transitionCard = document.getElementById('intro-transition-card');
+    const feedbackMsg = document.getElementById('intro-feedback-msg');
+
+    cards.forEach(card => {
+        const buttons = card.querySelectorAll('.option-btn');
+        const correctAns = card.dataset.correct;
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (card.classList.contains('flipped')) return;
+
+                const selectedAns = btn.dataset.ans;
+                if (selectedAns === correctAns) {
+                    introScore++;
+                    btn.classList.add('bg-emerald-500', 'border-emerald-400');
+                } else {
+                    btn.classList.add('bg-rose-500', 'border-rose-400');
+                }
+
+                card.classList.add('flipped');
+                introAnsweredCount++;
+                
+                if (progressDots[introAnsweredCount - 1]) {
+                    progressDots[introAnsweredCount - 1].classList.remove('bg-surface-variant');
+                    progressDots[introAnsweredCount - 1].classList.add('bg-primary');
+                }
+                
+                scoreText.innerText = `${introScore}/3`;
+
+                if (introAnsweredCount === 3) {
+                    setTimeout(() => {
+                        transitionCard.classList.remove('hidden');
+                        setTimeout(() => {
+                            transitionCard.classList.remove('opacity-0', 'translate-y-4');
+                        }, 100);
+                        
+                        if (introScore === 3) {
+                            feedbackMsg.innerText = "Xuất sắc — bạn đã có tư duy triết học rồi!";
+                        } else if (introScore >= 1) {
+                            feedbackMsg.innerText = "Khá đấy!";
+                        } else {
+                            feedbackMsg.innerText = "Đừng lo, học xong sẽ hiểu ngay!";
+                        }
+                    }, 1000);
+                }
+            });
+        });
+    });
+})();
+</script><script>(function() {
+    const questions = [
+        {
+            q: "Bản chất là gì theo giáo trình MLN111?",
+            options: ["Biểu hiện bên ngoài dễ thấy", "Tổng thể các mối liên hệ khách quan, tất nhiên, ổn định bên trong sự vật", "Cảm giác chủ quan của con người", "Hiện tượng quan sát được"],
+            correct: 1,
+            explanation: "Định nghĩa chuẩn từ giáo trình MLN111 2021, tr.121"
+        },
+        {
+            q: "Trong câu tục ngữ, 'mây đen từ hướng Đông' thuộc phạm trù nào?",
+            options: ["Bản chất", "Hiện tượng", "Vừa bản chất vừa hiện tượng", "Không thuộc phạm trù nào"],
+            correct: 1,
+            explanation: "Mây đen là biểu hiện bên ngoài có thể quan sát — đó là hiện tượng"
+        },
+        {
+            q: "Tại sao người dân 'vừa trông vừa chạy' khi thấy cơn đằng Đông?",
+            options: ["Vì mây đen đáng sợ", "Vì bản chất khối khí từ biển mang hơi nước lớn, gây mưa dữ dội", "Vì thói quen dân gian", "Vì gió Nam thổi mạnh"],
+            correct: 1,
+            explanation: "Người xưa đã nắm được bản chất quy luật khí tượng và hành động theo đó"
+        },
+        {
+            q: "Quan hệ nào KHÔNG phải quan hệ biện chứng giữa bản chất và hiện tượng?",
+            options: ["Thống nhất", "Mâu thuẫn", "Bản chất quyết định hiện tượng", "Hiện tượng quyết định bản chất"],
+            correct: 3,
+            explanation: "Bản chất mới là cái quyết định, không phải chiều ngược lại"
+        },
+        {
+            q: "Karl Marx nói gì về bản chất và hiện tượng (tr.121)?",
+            options: ["Hiện tượng quan trọng hơn bản chất", "Nếu bản chất và hiện tượng đồng nhất thì khoa học trở nên thừa", "Bản chất và hiện tượng luôn giống nhau", "Con người không thể nhận thức được bản chất"],
+            correct: 1,
+            explanation: "Khoa học ra đời chính để tìm bản chất ẩn sau hiện tượng"
+        },
+        {
+            q: "Sinh viên IT bỏ nghề chạy xe viral — đâu là bản chất thật sự?",
+            options: ["Hình ảnh bỏ IT gây sốc", "Lượt view và tranh cãi dữ dội", "Cơ chế content gây tranh cãi để tối đa tương tác, có thể dàn dựng", "Nghề IT đang mất giá trị"],
+            correct: 2,
+            explanation: "Đừng kết luận từ một case viral — đó chỉ là hiện tượng bề ngoài"
+        },
+        {
+            q: "Theo nhận thức luận, người xưa đúc kết tục ngữ qua mấy giai đoạn?",
+            options: ["1 giai đoạn", "2 giai đoạn", "3 giai đoạn: cảm tính → lý tính → thực tiễn", "4 giai đoạn"],
+            correct: 2,
+            explanation: "Từ trực quan sinh động đến tư duy trừu tượng đến thực tiễn — Lenin (tr.148)"
+        },
+        {
+            q: "Khi nào hiện tượng 'lừa dối' bản chất?",
+            options: ["Khi bản chất lộ ra hoàn toàn", "Khi hiện tượng biểu hiện ngược lại hoặc sai lệch bản chất", "Khi con người nhận thức đúng", "Khi khoa học phát triển"],
+            correct: 1,
+            explanation: "Đây gọi là hiện tượng giả — biểu hiện trái ngược bản chất bên trong (tr.115)"
+        },
+        {
+            q: "'Cơn đằng Nam vừa làm vừa chơi' — bản chất ở đây là gì?",
+            options: ["Mây nhẹ từ hướng Nam nhìn thấy được", "Gió nóng khô, mây dễ tan, ít khả năng gây mưa lớn", "Người nông dân lười biếng", "Thời tiết đẹp nhìn thấy được"],
+            correct: 1,
+            explanation: "Bản chất khối khí từ Nam quy định mưa nhỏ tan nhanh — cho phép thong thả"
+        },
+        {
+            q: "Ý nghĩa thực tiễn của việc nghiên cứu cặp phạm trù bản chất – hiện tượng?",
+            options: ["Để học thuộc định nghĩa thi qua môn", "Để nhận thức đúng, tránh bị hiện tượng lừa dối và định hướng hành động hiệu quả", "Để biết dự báo thời tiết", "Để phân biệt khoa học tự nhiên và xã hội"],
+            correct: 1,
+            explanation: "Triết học giúp bạn nhìn xuyên qua hiện tượng để thấy bản chất thật sự"
+        }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+
+    const qText = document.getElementById('question-text');
+    const qNum = document.getElementById('question-number');
+    const optionsContainer = document.getElementById('options-container');
+    const explanationContainer = document.getElementById('explanation-container');
+    const explanationText = document.getElementById('explanation-text-content');
+    const progressBar = document.getElementById('quiz-progress-bar');
+    const questionView = document.getElementById('question-view');
+    const finalResultView = document.getElementById('final-result-view');
+
+    function loadQuestion() {
+        const current = questions[currentIndex];
+        qNum.innerText = `Câu ${currentIndex + 1}/${questions.length}`;
+        qText.innerText = current.q;
+        progressBar.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+        
+        optionsContainer.innerHTML = '';
+        explanationContainer.classList.add('hidden');
+
+        current.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-btn py-4 px-6 glass border-on-surface-variant/30 hover:bg-on-surface/10 transition-all font-bold rounded-2xl text-left flex items-center justify-between group';
+            btn.innerHTML = `<span><span class="text-primary mr-3">${String.fromCharCode(65 + idx)}:</span> ${opt}</span> <span class="icon"></span>`;
+            btn.onclick = () => handleAnswer(idx);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function handleAnswer(selectedIndex) {
+        const current = questions[currentIndex];
+        const btns = optionsContainer.querySelectorAll('button');
+        
+        btns.forEach((btn, idx) => {
+            btn.classList.add('disabled');
+            if (idx === current.correct) {
+                btn.classList.add('correct');
+                btn.querySelector('.icon').innerHTML = '✅';
+            }
+            if (idx === selectedIndex && idx !== current.correct) {
+                btn.classList.add('wrong');
+                btn.querySelector('.icon').innerHTML = '❌';
+            }
+        });
+
+        if (selectedIndex === current.correct) score++;
+
+        explanationText.innerText = current.explanation;
+        explanationContainer.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+        currentIndex++;
+        if (currentIndex < questions.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        questionView.classList.add('hidden');
+        finalResultView.classList.remove('hidden');
+        document.getElementById('final-score-display').innerText = `${score}/${questions.length}`;
+        
+        const feedback = document.getElementById('final-feedback-msg');
+        if (score === 10) feedback.innerText = "Xuất sắc! Bạn xứng đáng là triết gia Gen Z 🔥";
+        else if (score >= 8) feedback.innerText = "Giỏi lắm! Tư duy triết học khá sắc bén";
+        else if (score >= 5) feedback.innerText = "Khá tốt! Bạn đã nắm được phần lớn nội dung";
+        else feedback.innerText = "Không sao — xem lại infographic nhé!";
+    }
+
+    function resetQuiz() {
+        currentIndex = 0;
+        score = 0;
+        questionView.classList.remove('hidden');
+        finalResultView.classList.add('hidden');
+        loadQuestion();
+    }
+
+    window.quizModule = { nextQuestion, resetQuiz };
+    loadQuestion();
+})();</script></body></html>
